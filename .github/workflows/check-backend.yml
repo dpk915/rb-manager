@@ -1,0 +1,22 @@
+name: Check backend
+
+on:
+  push:
+    paths: ['backend/**', '.github/workflows/check-backend.yml']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Compile and package
+        run: mvn -B -DskipTests package

@@ -1,0 +1,8 @@
+.gradle/
+build/
+android/app/build/
+backend/target/
+backend/data/
+local.properties
+.idea/
+*.iml

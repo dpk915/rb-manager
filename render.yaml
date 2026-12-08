@@ -1,0 +1,41 @@
+# Render Blueprint: creates the database and the web service in one go.
+# Render dashboard → New → Blueprint → pick this GitHub repository.
+databases:
+  - name: rb-manager-db
+    plan: free
+    databaseName: rbmanager
+    user: rbmanager
+
+services:
+  - type: web
+    name: rb-manager
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/public/status
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: APP_SECRET
+        generateValue: true
+      - key: DB_HOST
+        fromDatabase:
+          name: rb-manager-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: rb-manager-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: rb-manager-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: rb-manager-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: rb-manager-db
+          property: password
