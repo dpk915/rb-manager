@@ -295,7 +295,7 @@ function viewOffline(msg) {
 
 /* ---------- home ---------- */
 function viewHome() {
-  let body = '<div class="row"><div><div class="muted">Hello, ' + h(me.name) + '</div><div style="font-size:21px;font-weight:800">' + h(db.settings.businessName) + '</div></div><span class="tag t-green">' + h(ROLE[me.role]) + '</span></div>';
+  let body = '<div class="hero"><div class="row"><div><div class="muted">Hello, ' + h(me.name) + ' 👋</div><div class="biz">' + h(db.settings.businessName) + '</div></div><span class="tag">' + h(ROLE[me.role]) + '</span></div></div>';
   if (can('dashboard')) {
     const m = monthStats(state.month);
     const t = dayCollections(today());

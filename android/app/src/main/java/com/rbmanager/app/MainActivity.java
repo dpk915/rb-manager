@@ -24,7 +24,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getWindow().setStatusBarColor(Color.parseColor("#1F6F4A"));
+        getWindow().setStatusBarColor(Color.parseColor("#4E1027"));
 
         serverUrl = getString(R.string.server_url).trim();
         webView = new WebView(this);
