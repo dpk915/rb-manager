@@ -2,5 +2,5 @@
 <resources>
     <string name="app_name">RB Manager</string>
     <!-- After deploying on Render, put your server address here, e.g. https://rb-manager.onrender.com -->
-    <string name="server_url">https://YOUR-SERVER.onrender.com</string>
+    <string name="server_url">https://rb-manager.onrender.com</string>
 </resources>
